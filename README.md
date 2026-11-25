@@ -530,6 +530,26 @@ exposure clamp, the fixed forty tentacles, the 2.5 caustic softening exponent,
 or the absence of a blue constant in the render path. That closing sentence
 stands as written.
 
+## Dependencies per platform
+
+| | Use | Test |
+|---|---|---|
+| **Linux** | a current browser with WebGL2 | Node 20+ for `tests/check.mjs`; `tests/shot.mjs` needs Node 22+, Chromium and the folder served on port 8823 (`python3 -m http.server 8823`) |
+| **macOS** | a current browser with WebGL2 | the same; `shot.mjs` looks only for Google Chrome there, so point it at Chromium: `CHROME=/Applications/Chromium.app/Contents/MacOS/Chromium` |
+| **Windows** | a current browser with WebGL2 | Node 20+ for `tests/check.mjs`; `shot.mjs` with `CHROME=` set to the browser |
+
+```
+# Fedora (on an Atomic desktop, inside a toolbox)
+sudo dnf install nodejs python3 chromium
+# Debian/Ubuntu (Debian 13's nodejs is 20: enough for check.mjs; shot.mjs wants 22+ from nodejs.org)
+sudo apt install nodejs python3 chromium
+# macOS, Homebrew
+brew install node python
+brew install --cask ungoogled-chromium
+# Windows
+winget install --id OpenJS.NodeJS.LTS
+```
+
 ## Setup
 
 Static site — just serve the folder. No build step.
